@@ -6,20 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/06 11:37:12 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/06 14:13:03 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-int ft_putchar(char c)
-{
-    if (write(1, &c, 1) != -1)
-    {
-        return (1);
-    }
-    return (-1);
-}
 
 int ft_printf(const char *format, ...)
 {
@@ -90,6 +81,6 @@ int ft_printf(const char *format, ...)
         }
         i++;
     }
-    return (-1);
     va_end(args);
+    return (-1);
 }
