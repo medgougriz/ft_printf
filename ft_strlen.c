@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 13:58:03 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/07 13:58:04 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/07 14:07:56 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ size_t  ft_strlen(const char *s)
     size_t  i;
 
     if(!s)
-        return (0);
+        return (-1);
     i = 0;
     while (str[i])
     {
