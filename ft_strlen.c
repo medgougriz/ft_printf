@@ -6,17 +6,17 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 13:58:03 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/07 14:07:56 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/07 17:12:40 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-size_t  ft_strlen(const char *s)
+size_t  ft_strlen(const char *str)
 {
     size_t  i;
 
-    if(!s)
+    if(!str)
         return (-1);
     i = 0;
     while (str[i])

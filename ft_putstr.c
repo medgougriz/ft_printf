@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:15:06 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/07 14:07:42 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/07 17:12:35 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
 int ft_putstr(const char *s)
 {
