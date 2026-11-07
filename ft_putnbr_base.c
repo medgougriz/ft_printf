@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:13:38 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/07 17:21:53 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/07 17:23:02 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,13 +69,4 @@ int ft_putnbr_base(int nbr, const char *base)
     if (ft_putnbr_recursive(nbr,size,base) == -1)
         return (-1);
     return (1);
-}
-
-#include<stdio.h>
-
-int main()
-{
-    ft_putnbr_base(-2147483648, "0123456789abcdef");
-    printf("\n%lx", -2147483648);
-    return (-1);
 }
