@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:13:38 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/07 17:23:02 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/08 18:12:33 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,35 +38,48 @@ static int ft_cheak_base(const char *base)
     return (1);
 }
 
-static int ft_putnbr_recursive(int nbr, size_t size, const char *base)
+static int ft_putnbr_recursive(long n, size_t size, const char *base)
 {
-    long n;
+    int rec;
+    int count;
     
-    n = nbr;
-    if (n < 0)
-    {
-        n = -n;
-        if (ft_putchar('-') == -1)
-            return (-1);
-    }
+    count = 0;
     if (n >= (long)size)
     {
-        if (ft_putnbr_recursive((n / size), size, base) == -1)
+        rec = ft_putnbr_recursive((n / size), size, base);
+        if (rec == -1)
             return (-1);
+        count += rec;
     }
     if (ft_putchar(base[n % size]) == -1)
             return (-1);
-    return (1);
+    return (count + 1);
 }
 
 int ft_putnbr_base(int nbr, const char *base)
 {
     size_t  size;
+    long    n;
+    int rec;
+    int count;
 
     if (ft_cheak_base(base) == -1)
         return (-1);
     size = ft_strlen(base);
-    if (ft_putnbr_recursive(nbr,size,base) == -1)
+    n = nbr;
+    count = 0;
+    if (nbr < 0)
+    {
+        if (size == 10)
+        {
+            if (ft_putchar('-') == -1)
+                return (-1);
+            count = count + 1;
+        }
+        n = -n;
+    }
+    rec = ft_putnbr_recursive(n,size,base);
+    if (rec == -1)
         return (-1);
-    return (1);
+    return (count + rec);
 }
