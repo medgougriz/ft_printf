@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/08 18:41:56 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/08 18:59:07 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,12 @@ int ft_printf(const char *format, ...)
     {
         if (format[i] == '%' && format[i + 1] == 'c')
         {
-            cheakft =ft_putchar((char)va_arg(args, int));
+            char c = (char)va_arg(args, int);
+            cheakft =ft_putchar(c);
             if (cheakft == -1)
             {
                 va_end(args);
-                return (cheakft);
+                return (-1);
             }
             count += cheakft;
             i+=2;
@@ -47,14 +48,31 @@ int ft_printf(const char *format, ...)
             if (cheakft == -1)
             {
                 va_end(args);
-                return (cheakft);
+                return (-1);
             }
             count += cheakft;
             i+=2;
         }
         else if (format[i] == '%' && format[i + 1] == 'p')
         {
-            
+            void *ptr = va_arg(args, void *);
+            if (!ptr)
+                cheakft = ft_putstr("(nil)");
+            else
+            {
+                cheakft = ft_putstr("0x");
+                int tmp = ft_putnbr_base((unsigned long long)ptr, "0123456789abcdef");
+                if (tmp == -1)
+                    cheakft = -1;
+                else
+                    cheakft += tmp;
+            }
+             if (cheakft == -1)
+            {
+                va_end(args);
+                return (-1);
+            }
+            count += cheakft;
             i+=2;
         }
         else if (format[i] == '%' && format[i + 1] == 'd')
@@ -98,5 +116,5 @@ int ft_printf(const char *format, ...)
         i+=2;
     }
     va_end(args);
-    return (-1);
+    return (count);
 }
