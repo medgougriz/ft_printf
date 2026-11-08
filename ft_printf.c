@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/08 18:59:07 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:07:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,12 +77,26 @@ int ft_printf(const char *format, ...)
         }
         else if (format[i] == '%' && format[i + 1] == 'd')
         {
-            
+            int nbr = va_arg(args, int);
+            cheakft = ft_putnbr_base(nbr, "0123456789");
+            if (cheakft == -1)
+            {
+                va_end(args);
+                return (-1);
+            }
+            count += cheakft;
             i+=2;
         }
         else if (format[i] == '%' && format[i + 1] == 'i')
         {
-            
+            int nbr = va_arg(args, int);
+            cheakft = ft_putnbr_base(nbr, "0123456789");
+            if (cheakft == -1)
+            {
+                va_end(args);
+                return (-1);
+            }
+            count += cheakft;
             i+=2;
         }
         else if (format[i] == '%' && format[i + 1] == 'u')
