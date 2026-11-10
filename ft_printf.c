@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_printf.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/08 19:16:57 by mgougriz         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "ft_printf.h"
 
 int ft_printf(const char *format, ...)
@@ -101,7 +89,14 @@ int ft_printf(const char *format, ...)
         }
         else if (format[i] == '%' && format[i + 1] == 'u')
         {
-            
+            unsigned int nbr = va_arg(args, unsigned int);
+            cheakft = ft_putnbr_base(nbr, "0123456789");
+            if (cheakft == -1)
+            {
+                va_end(args);
+                return (-1);
+            }
+            count += cheakft;
             i+=2;
         }
         else if (format[i] == '%' && format[i + 1] == 'x')
@@ -140,8 +135,8 @@ int ft_printf(const char *format, ...)
         {
             if (ft_putchar(format[i]) != -1)
                 count++;
+            i++;
         }
-        i+=2;
     }
     va_end(args);
     return (count);
