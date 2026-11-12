@@ -6,13 +6,13 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 14:26:07 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 16:37:03 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int ft_is_in_set(char *s, char c)
+static int ft_is_in_set(const char *s, char c)
 {
     size_t  i;
 
@@ -21,6 +21,7 @@ static int ft_is_in_set(char *s, char c)
     {
         if (s[i] == c)
             return (1);
+        i++;
     }
     return (0);
 }
@@ -42,13 +43,15 @@ static int ft_which_conversions(char c, va_list args)
     else if (c == '%')
         return (ft_putchar('%'));
     else if (c == 'p')
-        return (ft_putnbr_ptr(va_arg(args, unsigned long long), "0123456789abcdef"));
+        return (ft_putnbr_ptr((unsigned long long)va_arg(args, void *), "0123456789abcdef"));
+    return (-1);
 }
 
 int ft_printf(const char *format, ...)
 {
     size_t  i;
     size_t  count;
+    int res;
     
     if (!format || write(1, 0, 0) == -1)
         return (-1);
@@ -59,9 +62,15 @@ int ft_printf(const char *format, ...)
     while (format[i])
     {
         if (format[i] == '%' && ft_is_in_set("cspdiuxX%", format[i + 1]))
-            count += ft_which_conversions(format[++i], args);
+            res = ft_which_conversions(format[++i], args);
         else
-            count += ft_putchar(format[i]);
+            res = ft_putchar(format[i]);
+        if (res == -1)
+        {
+            va_end(args);
+            return (-1);
+        }
+        count += res;
         i++;
     }
     va_end(args);

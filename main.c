@@ -4,6 +4,6 @@
 int main()
 {
     char name[] = "mohamed";
-    ft_printf("%s", name);
+    ft_printf("%s %d", name, 5);
     return (0);
 }
