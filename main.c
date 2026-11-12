@@ -1,7 +1,9 @@
 #include <stdio.h>
+#include "ft_printf.h"
 
 int main()
 {
-    printf("%s");
+    char name[] = "mohamed";
+    ft_printf("%s", name);
     return (0);
 }
