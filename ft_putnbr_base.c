@@ -6,37 +6,12 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:13:38 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/11 18:05:41 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 10:30:43 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-static int ft_check_base(const char *base)
-{
-    size_t  i;
-    size_t  j;
-    size_t  size;
-
-    size = ft_strlen(base);
-    if (size < 2)
-        return (-1);
-    i = 0;
-    while (base[i])
-    {
-        if (base[i] == '-' || base[i] == '+' || (base[i] <= 32 || base[i] > 126))
-            return (-1);
-        j = i + 1;
-        while (base[j])
-        {
-            if (base[i] == base[j])
-                return (-1);
-            c++;
-        }
-        i++;
-    }
-    return (1);
-}
+// funtion not obligatoire.
 
 static int ft_putnbr_recursive(long n, long size, const char *base)
 {
@@ -63,8 +38,6 @@ int ft_putnbr_base(int nbr, const char *base)
     int rec;
     int count;
 
-    if (ft_check_basc(base) == -1)
-        return (-1);
     size = ft_strlen(base);
     count = 0;
     n = nbr; 

@@ -1,0 +1,30 @@
+#include "ft_printf.h"
+
+int    ft_putnbr(int n)
+{
+    int count;
+    int res;
+
+    if (n == -2147483648)
+    {
+        return (write(1, "-2147483648", 11));
+    }
+    count = 0;
+    if (n < 0)
+    {
+        if (ft_putchar('-') == -1)
+            return (-1);
+        count++;
+        n = -n;
+    }
+    if (n >= 10)
+    {
+        res = ft_putnbr((n / 10));
+        if (res == -1)
+            return (-1);
+        count += res;
+    }
+    if (ft_putchar((n % 10) + '0') == -1)
+        return (-1);
+    return (count + 1); // +1 for the last if
+}
