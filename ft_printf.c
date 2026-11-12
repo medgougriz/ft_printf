@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/11 18:51:56 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 11:41:46 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int ft_which_conversions(char c, va_list args)
     else if (c == 's')
         return (ft_putstr(va_arg(args, char *)));
     else if (c == 'd' || c == 'i')
-        return (ft_putnbr_base(va_arg(args, int), "0123456789"));
+        return (ft_putnbr(va_arg(args, int), "0123456789"));
     else if (c == 'u')
         return (ft_putnbr_base(va_arg(args, unsigned int), "0123456789"));
     else if (c == 'x')
