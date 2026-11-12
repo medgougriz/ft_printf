@@ -8,26 +8,26 @@ SRC = ft_printf.c \
 		ft_putnbr.c \
 		ft_putstr.c \
 		ft_strlen.c
-	OBJ = $(SRC:%.c=%.o)
-	AR = ar
-	ARFLAGS = rcs
-	HEADER = ft_printf.h
+OBJ = $(SRC:%.c=%.o)
+AR = ar
+ARFLAGS = rcs
+HEADER = ft_printf.h
 
-	all: ${NAME}
+all: ${NAME}
 
-	${NAME}: $(OBJ)
-		${AR} ${ARFLAGS} $(NAME) ${OBJ}
+${NAME}: $(OBJ)
+	${AR} ${ARFLAGS} $(NAME) ${OBJ}
 	
-	%.o: %.c $(HEADER)
-		${CC} ${CFLAGS} -c $< -o $@
+%.o: %.c $(HEADER)
+	${CC} ${CFLAGS} -c $< -o $@
 
-	clean:
-		rm -f $(OBJ)
+clean:
+	rm -f $(OBJ)
 	
-	fclean: clean
-		rm -f $(NAME)
+fclean: clean
+	rm -f $(NAME)
 	
-	re: fclean all
+re: fclean all
 
-	.PHONY: all clean fclean re
+.PHONY: all clean fclean re
 	
