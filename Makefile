@@ -4,7 +4,7 @@ FFLAGS = -Wall -Wextra -Werror
 SRC = ft_printf.c \
 		ft_putchar.c \
 		ft_putnbr_base.c \
-		ft_putnbr_ptr.c \
+		ft_putptr.c \
 		ft_putnbr.c \
 		ft_putstr.c \
 		ft_strlen.c
