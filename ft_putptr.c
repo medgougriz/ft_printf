@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putnbr_ptr.c                                    :+:      :+:    :+:   */
+/*   ft_putptr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:39:57 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 14:40:14 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 16:56:53 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int ft_putnbr_recursive_ptr(unsigned long long ptr, char *base)
     return (count + 1);
 }
 
-int ft_putnbr_ptr(unsigned long long ptr, char *base)
+int ft_putptr(unsigned long long ptr, char *base)
 {
     int res;
 
