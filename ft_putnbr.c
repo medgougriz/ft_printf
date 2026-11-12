@@ -6,37 +6,37 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:40:33 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 14:40:34 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 17:19:54 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int    ft_putnbr(int n)
+int	ft_putnbr(int n)
 {
-    int count;
-    int res;
+	int	count;
+	int	res;
 
-    if (n == -2147483648)
-    {
-        return (write(1, "-2147483648", 11));
-    }
-    count = 0;
-    if (n < 0)
-    {
-        if (ft_putchar('-') == -1)
-            return (-1);
-        count++;
-        n = -n;
-    }
-    if (n >= 10)
-    {
-        res = ft_putnbr((n / 10));
-        if (res == -1)
-            return (-1);
-        count += res;
-    }
-    if (ft_putchar((n % 10) + '0') == -1)
-        return (-1);
-    return (count + 1); // +1 for the last if
+	if (n == -2147483648)
+	{
+		return (write(1, "-2147483648", 11));
+	}
+	count = 0;
+	if (n < 0)
+	{
+		if (ft_putchar('-') == -1)
+			return (-1);
+		count++;
+		n = -n;
+	}
+	if (n >= 10)
+	{
+		res = ft_putnbr((n / 10));
+		if (res == -1)
+			return (-1);
+		count += res;
+	}
+	if (ft_putchar((n % 10) + '0') == -1)
+		return (-1);
+	return (count + 1); // +1 for the last if
 }

@@ -12,28 +12,28 @@
 
 #include "ft_printf.h"
 
-static int ft_putnbr_recursive(long n, long size, const char *base)
+static int	ft_putnbr_recursive(long n, long size, const char *base)
 {
-    int rec;
-    int count;
-    
-    count = 0;
-    if (n >= size)
-    {
-        rec = ft_putnbr_recursive((n / size), size, base);
-        if (rec == -1)
-            return (-1);
-        count += rec;
-    }
-    if (ft_putchar(base[n % size]) == -1)
-            return (-1);
-    return (count + 1);
+	int	rec;
+	int	count;
+
+	count = 0;
+	if (n >= size)
+	{
+		rec = ft_putnbr_recursive((n / size), size, base);
+		if (rec == -1)
+			return (-1);
+		count += rec;
+	}
+	if (ft_putchar(base[n % size]) == -1)
+		return (-1);
+	return (count + 1);
 }
 
-int ft_putnbr_base(unsigned int nbr, const char *base)
+int	ft_putnbr_base(unsigned int nbr, const char *base)
 {
-    size_t  size;
+	size_t	size;
 
-    size = ft_strlen(base);
-    return (ft_putnbr_recursive(nbr,(long)size,base));
+	size = ft_strlen(base);
+	return (ft_putnbr_recursive(nbr, (long)size, base));
 }

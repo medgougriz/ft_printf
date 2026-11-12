@@ -13,16 +13,16 @@
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdarg.h>
+# include <stdarg.h>
+# include <stdlib.h>
+# include <unistd.h>
 
-int ft_putchar(char c);
-int ft_putstr(const char *s);
-size_t  ft_strlen(const char *str);
-int ft_putnbr(int n);
-int ft_putnbr_base(unsigned int nbr, const char *base);
-int ft_putptr(unsigned long long ptr, char *base);
-int ft_printf(const char *format, ...);
+int		ft_putchar(char c);
+int		ft_putstr(const char *s);
+size_t	ft_strlen(const char *str);
+int		ft_putnbr(int n);
+int		ft_putnbr_base(unsigned int nbr, const char *base);
+int		ft_putptr(unsigned long long ptr, char *base);
+int		ft_printf(const char *format, ...);
 
-# endif
+#endif

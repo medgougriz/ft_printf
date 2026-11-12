@@ -6,24 +6,24 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:15:06 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 14:41:13 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 17:18:27 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int ft_putstr(const char *s)
+int	ft_putstr(const char *s)
 {
-    size_t count;
-    
-    if (!s)
-        return (-1); // return string null not -1 and size of it;
-    count = 0;
-    while (s[count])
-    {
-        if (ft_putchar(s[count]) == (-1))
-            return (-1);
-        count++;
-    }
-    return (count);
+	size_t	count;
+
+	if (!s)
+		return (-1);
+	count = 0;
+	while (s[count])
+	{
+		if (ft_putchar(s[count]) == (-1))
+			return (-1);
+		count++;
+	}
+	return (count);
 }
