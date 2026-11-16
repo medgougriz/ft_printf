@@ -6,13 +6,14 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:13:38 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 12:02:01 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:37:41 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_putnbr_recursive(long n, long size, const char *base)
+static int	ft_putnbr_recursive(unsigned int n, unsigned int size,
+		const char *base)
 {
 	int	rec;
 	int	count;
@@ -35,5 +36,5 @@ int	ft_putnbr_base(unsigned int nbr, const char *base)
 	size_t	size;
 
 	size = ft_strlen(base);
-	return (ft_putnbr_recursive(nbr, (long)size, base));
+	return (ft_putnbr_recursive(nbr, (unsigned int)size, base));
 }
