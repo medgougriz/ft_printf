@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/16 15:57:59 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:51:47 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static int	ft_which_conversions(char c, va_list args)
 	else if (c == '%')
 		return (ft_putchar('%'));
 	else if (c == 'p')
-		return (ft_putptr((unsigned long long)va_arg(args, void *),
+		return (ft_putptr((unsigned long)va_arg(args, void *),
 				"0123456789abcdef"));
 	return (-1);
 }

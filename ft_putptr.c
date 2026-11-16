@@ -6,13 +6,13 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:39:57 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 17:20:32 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:51:38 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putnbr_recursive_ptr(unsigned long long ptr, char *base)
+int	ft_putnbr_recursive_ptr(unsigned long ptr, char *base)
 {
 	int	res;
 	int	count;
@@ -30,7 +30,7 @@ int	ft_putnbr_recursive_ptr(unsigned long long ptr, char *base)
 	return (count + 1);
 }
 
-int	ft_putptr(unsigned long long ptr, char *base)
+int	ft_putptr(unsigned long ptr, char *base)
 {
 	int	res;
 

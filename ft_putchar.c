@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:11:20 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/06 14:11:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:42:13 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 
 int	ft_putchar(char c)
 {
-	if (write(1, &c, 1) != -1)
-	{
-		return (1);
-	}
-	return (-1);
+	if (write(1, &c, 1) == -1)
+		return (-1);
+	return (1);
 }
