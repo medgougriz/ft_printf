@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 16:57:15 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:24:26 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,7 @@ int	ft_printf(const char *format, ...)
 		else
 			res = ft_putchar(format[i]);
 		if (res == -1)
-		{
-			va_end(args);
-			return (-1);
-		}
+			return (va_end(args), -1);
 		count += res;
 		i++;
 	}
