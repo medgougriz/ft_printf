@@ -1,6 +1,6 @@
 NAME = libftprintf.a
 CC = cc
-FFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror
 SRC = ft_printf.c \
 		ft_putchar.c \
 		ft_putnbr_base.c \
