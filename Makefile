@@ -8,21 +8,21 @@ SRC = ft_printf.c \
 		ft_putnbr.c \
 		ft_putstr.c \
 		ft_strlen.c
-OBJ = $(SRC:%.c=%.o)
+OBJS = $(SRC:%.c=%.o)
 AR = ar
 ARFLAGS = rcs
 HEADER = ft_printf.h
 
 all: ${NAME}
 
-${NAME}: $(OBJ)
-	${AR} ${ARFLAGS} $(NAME) ${OBJ}
+${NAME}: $(OBJS)
+	${AR} ${ARFLAGS} $(NAME) ${OBJS}
 	
 %.o: %.c $(HEADER)
 	${CC} ${CFLAGS} -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJS)
 	
 fclean: clean
 	rm -f $(NAME)
@@ -30,5 +30,5 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-.SECONDARY: $(OBJ)
+.SECONDARY: $(OBJS)
 	
