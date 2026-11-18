@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:39:57 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/16 16:51:38 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/18 16:29:28 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,5 +41,5 @@ int	ft_putptr(unsigned long ptr, char *base)
 	res = ft_putnbr_recursive_ptr(ptr, base);
 	if (res == -1)
 		return (-1);
-	return (res + 2); // +2 for 0x
+	return (res + 2);
 }
