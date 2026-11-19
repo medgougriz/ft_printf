@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/16 16:51:47 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/19 10:05:03 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	ft_printf(const char *format, ...)
 	i = 0;
 	count = 0;
 	res = 0;
-	while (format[i] && res != -1)
+	while (res != -1 && format[i])
 	{
 		if (format[i] == '%' && ft_is_in_set("cspdiuxX%", format[i + 1]))
 			res = ft_which_conversions(format[++i], args);
