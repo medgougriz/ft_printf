@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/19 10:05:03 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/19 10:45:43 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,24 @@ static int	ft_is_in_set(const char *s, char c)
 	{
 		if (s[i] == c)
 			return (1);
+		i++;
+	}
+	return (0);
+}
+
+static int ft_check(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while(s[i])
+	{
+		if (s[i] == '%')
+		{
+			if (!s[i + 1] || !ft_is_in_set("cspdiuxX%", s[i + 1]))
+				return (-1);
+			i++;
+		}
 		i++;
 	}
 	return (0);
@@ -55,7 +73,7 @@ int	ft_printf(const char *format, ...)
 	int		res;
 	va_list	args;
 
-	if (!format || write(1, 0, 0) == -1)
+	if (!format || ft_check(format) || write(1, 0, 0) == -1)
 		return (-1);
 	va_start(args, format);
 	i = 0;
